@@ -1,0 +1,12 @@
+{
+	"@metadata": {
+		"authors": [
+			"Dror S. [FFS]"
+		]
+	},
+	"kzeditortoolbar-extensionname": "The name of the extension, KZEditorToolbar.\n{{ignore}}",
+	"kzeditortoolbar-desc": "{{desc|name=KZEditorToolbar|url=https://github.com/kolzchut/mediawiki-extensions-KZEditorToolbar}}",
+	"kzeditortoolbar-label": "Accessible name (aria-label) for the fixed page-actions toolbar shown to logged-in users.",
+	"kzeditortoolbar-more": "Label for the overflow (\"more\") menu toggle in the page-actions toolbar, holding the less-common page actions and tools.",
+	"kzeditortoolbar-user-tools": "Header shown above the user-related tools section in the toolbar's overflow menu."
+}

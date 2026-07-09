@@ -1,0 +1,39 @@
+<nav id="editorToolbar" class="editor-toolbar hidden-print" aria-label="{{label}}">
+	<ul class="editor-toolbar__list">
+		{{#items}}
+		<li id="{{id}}" class="{{li-class}}">
+			<a class="editor-toolbar__link" href="{{href}}" title="{{title}}"{{#has-accesskey}} accesskey="{{accesskey}}"{{/has-accesskey}}>
+				<span class="editor-toolbar__icon {{icon-class}}" aria-hidden="true"></span>
+				<span class="editor-toolbar__label">{{text}}</span>
+			</a>
+		</li>
+		{{/items}}
+		{{#has-overflow}}
+		<li class="editor-toolbar__more">
+			<input type="checkbox" id="editor-toolbar-more-checkbox" class="editor-toolbar__more-checkbox" role="button" aria-haspopup="true" aria-expanded="false">
+			<label class="editor-toolbar__link editor-toolbar__toggle" for="editor-toolbar-more-checkbox" title="{{more-label}}">
+				<span class="editor-toolbar__icon eti-ellipsis" aria-hidden="true"></span>
+				<span class="editor-toolbar__label">{{more-label}}</span>
+			</label>
+			<ul class="editor-toolbar__overflow" role="menu">
+				{{#overflow.sections}}
+				{{#has-header}}
+				<li role="presentation" class="editor-toolbar__section-header">{{header}}</li>
+				{{/has-header}}
+				{{#items}}
+				<li id="{{id}}" class="{{li-class}}" role="presentation">
+					<a role="menuitem" href="{{href}}" title="{{title}}"{{#has-accesskey}} accesskey="{{accesskey}}"{{/has-accesskey}}>
+						<span class="editor-toolbar__icon {{icon-class}}" aria-hidden="true"></span>
+						<span class="editor-toolbar__label">{{text}}</span>
+					</a>
+				</li>
+				{{/items}}
+				{{#has-divider}}
+				<li role="presentation" class="editor-toolbar__divider"></li>
+				{{/has-divider}}
+				{{/overflow.sections}}
+			</ul>
+		</li>
+		{{/has-overflow}}
+	</ul>
+</nav>
