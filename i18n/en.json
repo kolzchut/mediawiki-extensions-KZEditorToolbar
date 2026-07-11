@@ -1,0 +1,12 @@
+{
+	"@metadata": {
+		"authors": [
+			"Dror S. [FFS]"
+		]
+	},
+	"kzeditortoolbar-extensionname": "KZEditorToolbar",
+	"kzeditortoolbar-desc": "Shared icon-based page-actions toolbar for Kol-Zchut skins.",
+	"kzeditortoolbar-label": "Editor tools",
+	"kzeditortoolbar-more": "More",
+	"kzeditortoolbar-user-tools": "User-related:"
+}

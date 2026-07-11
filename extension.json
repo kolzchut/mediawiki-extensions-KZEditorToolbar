@@ -1,0 +1,87 @@
+{
+	"name": "KZEditorToolbar",
+	"version": "1.0.0",
+	"author": [
+		"Dror S. [FFS] ([https://www.kolzchut.org.il Kol-Zchut])"
+	],
+	"url": "https://github.com/kolzchut/mediawiki-extensions-KZEditorToolbar",
+	"descriptionmsg": "kzeditortoolbar-desc",
+	"namemsg": "kzeditortoolbar-extensionname",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.43.0"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\KZEditorToolbar\\": "includes/"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\KZEditorToolbar\\Hooks"
+		}
+	},
+	"Hooks": {
+		"BeforePageDisplay": "main"
+	},
+	"config": {
+		"KZEditorToolbarSkins": {
+			"value": [ "cassandra", "kolzchutyoungskin" ],
+			"description": "Skins that render the page-actions toolbar. Its ResourceLoader modules are loaded for logged-in users on these skins."
+		}
+	},
+	"MessagesDirs": {
+		"KZEditorToolbar": [
+			"i18n"
+		]
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "modules",
+		"remoteExtPath": "WikiRights/KZEditorToolbar/modules"
+	},
+	"ResourceModules": {
+		"ext.kzEditorToolbar.styles": {
+			"styles": {
+				"editor-toolbar.less": { "media": "all" }
+			}
+		},
+		"ext.kzEditorToolbar.scripts": {
+			"scripts": "editor-toolbar.js",
+			"dependencies": [
+				"mediawiki.page.ready",
+				"mediawiki.page.watch.ajax"
+			]
+		},
+		"ext.kzEditorToolbar.icons": {
+			"class": "MediaWiki\\ResourceLoader\\ImageModule",
+			"useMaskImage": true,
+			"selector": ".eti-{name}",
+			"@note": "Standard WikimediaUI action icons rendered as recolorable CSS masks.",
+			"images": {
+				"article": { "file": "icons/article.svg" },
+				"edit": { "file": "icons/edit.svg" },
+				"history": { "file": "icons/history.svg" },
+				"talk": { "file": "icons/talk.svg" },
+				"star": { "file": "icons/star.svg" },
+				"unstar": { "file": "icons/unstar.svg" },
+				"move": { "file": "icons/move.svg" },
+				"trash": { "file": "icons/trash.svg" },
+				"lock": { "file": "icons/lock.svg" },
+				"unlock": { "file": "icons/unlock.svg" },
+				"upload": { "file": "icons/upload.svg" },
+				"reload": { "file": "icons/reload.svg" },
+				"info": { "file": "icons/info.svg" },
+				"ellipsis": { "file": "icons/ellipsis.svg" },
+				"language": { "file": "icons/language.svg" },
+				"link": { "file": "icons/link.svg" },
+				"article-check": { "file": "icons/article-check.svg" },
+				"article-redirect": { "file": "icons/article-redirect.svg" },
+				"recent-changes": { "file": "icons/recent-changes.svg" },
+				"contributions": { "file": "icons/contributions.svg" },
+				"user-group": { "file": "icons/user-group.svg" },
+				"block": { "file": "icons/block.svg" },
+				"message": { "file": "icons/message.svg" }
+			}
+		}
+	},
+	"manifest_version": 2
+}
