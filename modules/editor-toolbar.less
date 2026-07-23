@@ -58,6 +58,17 @@
 		text-decoration: none;
 		transition: background-color 0.15s ease;
 
+		// Core's `content-links` skin feature sets `a:visited` (specificity
+		// 0,1,1), which outranks the single-class rule above and would repaint
+		// already-visited toolbar links with the article visited-link colour.
+		// Re-assert inheritance for the visited/active states so every item
+		// keeps the toolbar foreground colour. `.editor-toolbar__link:visited`
+		// is 0,2,1, so it wins.
+		&:visited,
+		&:active {
+			color: inherit;
+		}
+
 		&:hover,
 		&:focus {
 			background-color: @editor-toolbar-hover-bg;
