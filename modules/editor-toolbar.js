@@ -10,25 +10,25 @@
 ( function () {
 	'use strict';
 
-	var checkboxHack = require( 'mediawiki.page.ready' ).checkboxHack;
+	const checkboxHack = require( 'mediawiki.page.ready' ).checkboxHack;
 
 	function initOverflow( toolbar ) {
-		var more = toolbar.querySelector( '.editor-toolbar__more' );
+		const more = toolbar.querySelector( '.editor-toolbar__more' );
 		if ( !more ) {
 			return;
 		}
-		var checkbox = more.querySelector( '.editor-toolbar__more-checkbox' );
-		var button = more.querySelector( '.editor-toolbar__toggle' );
-		var target = more.querySelector( '.editor-toolbar__overflow' );
+		const checkbox = more.querySelector( '.editor-toolbar__more-checkbox' );
+		const button = more.querySelector( '.editor-toolbar__toggle' );
+		const target = more.querySelector( '.editor-toolbar__overflow' );
 		if ( checkbox && button && target ) {
 			checkboxHack.bind( window, checkbox, button, target );
 		}
 	}
 
 	function initWatchIcon( toolbar ) {
-		mw.hook( 'wikipage.watchlistChange' ).add( function ( isWatched ) {
+		mw.hook( 'wikipage.watchlistChange' ).add( ( isWatched ) => {
 			// The <li> keeps its mw-watchlink class across AJAX toggles.
-			var icon = toolbar.querySelector( '.mw-watchlink .editor-toolbar__icon' );
+			const icon = toolbar.querySelector( '.mw-watchlink .editor-toolbar__icon' );
 			if ( !icon ) {
 				return;
 			}
@@ -38,7 +38,7 @@
 	}
 
 	function init() {
-		var toolbar = document.getElementById( 'editorToolbar' );
+		const toolbar = document.getElementById( 'editorToolbar' );
 		if ( !toolbar ) {
 			return;
 		}
