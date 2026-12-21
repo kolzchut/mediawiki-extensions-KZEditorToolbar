@@ -3,5 +3,8 @@
 	"extends": [
 		"wikimedia/client",
 		"wikimedia/mediawiki"
+	],
+	"ignorePatterns": [
+		"package-lock.json"
 	]
 }
