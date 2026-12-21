@@ -168,6 +168,7 @@
 			// colour so an aggressive host-skin `a { color }` rule can't repaint
 			// the menu — the mask icons key off currentcolor, so this also keeps
 			// them visible. Kept minimal per the widget's identity properties.
+			// stylelint-disable-next-line declaration-no-important -- must beat the host skin's link colour (above)
 			color: #202122 !important;
 			text-decoration: none;
 			white-space: nowrap;
