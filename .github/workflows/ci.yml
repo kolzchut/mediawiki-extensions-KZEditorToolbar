@@ -1,0 +1,55 @@
+# Runs this extension's own checks on every pull request: `npm test` (grunt:
+# eslint, stylelint, banana). Until now it ran only from the site repos'
+# submodule pre-push hook, which skips it in a worktree, so a change could
+# reach REL1_43 without it having run.
+#
+# The `npm test` job of the workflow that the other in-house extensions carry,
+# itself adapted from mediawiki-extensions-CloudflarePurge's
+# `.github/workflows/ci.yml` (on `kolzchut-main`). There is no PHP job because
+# this repository has no composer.json.
+# Tracked in kolzchut/kz-infrastructure#2451.
+#
+# WHY HERE. The checks live here and review happens here. The repository is
+# public, so these minutes are free and are not stopped by the organisation's
+# Actions budget.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - REL1_43
+  pull_request:
+  # REL1_43 is this repository's default branch, so GitHub offers the manual
+  # trigger here (CloudflarePurge leaves it out only because its default
+  # branch is an upstream mirror).
+  workflow_dispatch:
+
+# The default GITHUB_TOKEN scope is not relied on: this workflow only reads
+# the tree.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: npm test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        # package-lock.json is not committed (see .gitignore), so `install`
+        # is the honest verb.
+        run: npm install --no-audit --no-fund
+
+      - name: Lint (eslint, stylelint, banana)
+        run: npm test
